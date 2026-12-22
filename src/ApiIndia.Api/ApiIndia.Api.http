@@ -1,0 +1,6 @@
+@ApiIndia.Api_HostAddress = http://localhost:5163
+
+GET {{ApiIndia.Api_HostAddress}}/v1/status
+Accept: application/json
+
+###
