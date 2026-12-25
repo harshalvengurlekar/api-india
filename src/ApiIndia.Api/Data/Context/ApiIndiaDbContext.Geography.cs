@@ -1,17 +1,11 @@
-using ApiIndia.Api.Data.Audit;
-using ApiIndia.Api.Data.Configurations.Audit;
 using ApiIndia.Api.Data.Configurations.Geography;
 using ApiIndia.Api.Data.Geography;
 using Microsoft.EntityFrameworkCore;
 
-namespace ApiIndia.Api.Data;
+namespace ApiIndia.Api.Data.Context;
 
-public class ApiIndiaDbContext : DbContext
+public partial class ApiIndiaDbContext
 {
-    public ApiIndiaDbContext(DbContextOptions<ApiIndiaDbContext> options) : base(options)
-    {
-    }
-
     public DbSet<State> States { get; set; }
     public DbSet<District> Districts { get; set; }
     public DbSet<SubDistrict> SubDistricts { get; set; }
@@ -21,10 +15,8 @@ public class ApiIndiaDbContext : DbContext
     public DbSet<UlbCoverage> UlbCoverage { get; set; }
     public DbSet<PopulationHistory> PopulationHistory { get; set; }
     public DbSet<CensusCode> CensusCodes { get; set; }
-    public DbSet<AuditLog> AuditLog { get; set; }
 
-    // The rules for each table are in the Configurations folder, one file per table.
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    private static void ConfigureGeography(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new StateConfiguration());
         modelBuilder.ApplyConfiguration(new DistrictConfiguration());
@@ -35,6 +27,5 @@ public class ApiIndiaDbContext : DbContext
         modelBuilder.ApplyConfiguration(new UlbCoverageConfiguration());
         modelBuilder.ApplyConfiguration(new PopulationHistoryConfiguration());
         modelBuilder.ApplyConfiguration(new CensusCodeConfiguration());
-        modelBuilder.ApplyConfiguration(new AuditLogConfiguration());
     }
 }
