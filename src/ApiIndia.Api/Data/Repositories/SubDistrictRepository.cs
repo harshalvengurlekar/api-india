@@ -1,3 +1,4 @@
+using ApiIndia.Api.Data.Context;
 using ApiIndia.Api.Data.Geography;
 using ApiIndia.Api.Data.Repositories.Helpers;
 using ApiIndia.Api.Data.Repositories.Interfaces;
@@ -17,19 +18,19 @@ public class SubDistrictRepository : ISubDistrictRepository
     public async Task<(List<SubDistrict> Items, int Total)> GetSubDistrictsAsync(
         int districtCode, int skip, int take, CancellationToken cancellationToken)
     {
-        return await PublicSubDistricts()
+        return await PublicRecords()
             .Where(x => x.DistrictCode == districtCode)
             .ToPageAsync(skip, take, cancellationToken);
     }
 
     public async Task<SubDistrict?> GetSubDistrictAsync(int code, CancellationToken cancellationToken)
     {
-        return await PublicSubDistricts()
+        return await PublicRecords()
             .FirstOrDefaultAsync(x => x.Code == code, cancellationToken);
     }
 
     // Every query starts here, so none of them can return records the public should not see.
-    private IQueryable<SubDistrict> PublicSubDistricts()
+    private IQueryable<SubDistrict> PublicRecords()
     {
         return _db.SubDistricts
             .AsNoTracking()

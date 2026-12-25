@@ -1,8 +1,6 @@
 using ApiIndia.Api.Data;
-using ApiIndia.Api.Data.Repositories;
-using ApiIndia.Api.Data.Repositories.Interfaces;
-using ApiIndia.Api.Services;
-using ApiIndia.Api.Services.Interfaces;
+using ApiIndia.Api.Data.Context;
+using ApiIndia.Api.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -14,17 +12,8 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<ApiIndiaDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ApiIndia"))
         .UseSnakeCaseNamingConvention());
-builder.Services.AddScoped<IStateRepository, StateRepository>();
-builder.Services.AddScoped<IDistrictRepository, DistrictRepository>();
-builder.Services.AddScoped<ISubDistrictRepository, SubDistrictRepository>();
-builder.Services.AddScoped<IVillageRepository, VillageRepository>();
-builder.Services.AddScoped<ICityRepository, CityRepository>();
-
-builder.Services.AddScoped<IStateService, StateService>();
-builder.Services.AddScoped<IDistrictService, DistrictService>();
-builder.Services.AddScoped<ISubDistrictService, SubDistrictService>();
-builder.Services.AddScoped<IVillageService, VillageService>();
-builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddRepositories();
+builder.Services.AddApplicationServices();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

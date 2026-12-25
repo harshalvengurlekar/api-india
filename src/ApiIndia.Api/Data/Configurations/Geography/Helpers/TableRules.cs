@@ -36,6 +36,16 @@ public static class TableRules
         builder.HasIndex(column);
     }
 
+    /// <summary>For tables where each row is either national or belongs to one state.</summary>
+    public static void AddNationalOrStateRules(this EntityTypeBuilder builder, string table)
+    {
+        builder.ToTable(t => t.HasCheckConstraint(
+            $"ck_{table}_national_or_state",
+            "is_national = (state_code IS NULL)"));
+
+        builder.AddParent(typeof(State), "StateCode");
+    }
+
     /// <summary>For tables where each row is about exactly one place of any kind.</summary>
     public static void AddOnePlaceRules(this EntityTypeBuilder builder, string table)
     {

@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ApiIndia.Api.Contracts.Common;
 
-public class PageQuery
+public record PageQuery
 {
     public const int MaxPageSize = 200;
 
